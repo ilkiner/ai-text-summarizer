@@ -9,6 +9,14 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
 
+  const handleReset = () => {
+    setText('')
+    setSummary('')
+    setError('')
+    setCopied(false)
+    setLoading(false)
+  }
+
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0
 
   async function handleSummarize() {
@@ -55,6 +63,7 @@ function App() {
         </div>
 
         <button
+          type="button"
           className={`btn-primary${loading ? ' btn-loading' : ''}`}
           onClick={handleSummarize}
           disabled={loading || !text.trim()}
@@ -65,6 +74,11 @@ function App() {
             'Summarize'
           )}
         </button>
+        {(text || summary || error) && (
+          <button className='reset-btn' type="button" onClick={handleReset}>
+            Reset
+          </button>
+        )}
 
         {error && (
           <div className="error-box">

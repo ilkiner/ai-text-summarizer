@@ -96,7 +96,9 @@ textarea {
   color: var(--text-h);
   resize: vertical;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
   line-height: 1.65;
   box-sizing: border-box;
 }
@@ -123,7 +125,9 @@ textarea::placeholder {
   font-weight: 500;
   font-family: var(--sans);
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.15s;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,7 +161,9 @@ textarea::placeholder {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ── Error ── */
@@ -182,8 +188,14 @@ textarea::placeholder {
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .result-header {
@@ -201,7 +213,23 @@ textarea::placeholder {
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
-
+.reset-btn {
+  font-size: 16px;
+  padding: 6px 11px;
+  background: transparent;
+  color: red;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.reset-btn:hover {
+  background-color: red;
+  color: white;
+}
 .btn-copy {
   font-size: 13px;
   padding: 4px 12px;
